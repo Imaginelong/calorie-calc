@@ -26,7 +26,30 @@
   - BMR / TDEE / 목표 섭취 칼로리 계산 및 결과 표시
   - 유효성 검사 (미입력 항목 에러 처리)
 - [x] 서비스 소개 섹션 추가 (입력 폼 위, 3가지 핵심 포인트)
+- [x] 활동량 선택 UI 개선 (2025-03-23)
+  - 직업 + 운동 횟수 + 걸음 수 조합으로 구체적으로 변경
+  - 레이아웃을 세로 배치 (제목 위, 설명 아래)로 변경
+  - 설명 폰트: 12px, 색상: #999 (active 상태: #6b9bd2)
+- [x] REQUIREMENTS.md 업데이트 (활동량 옵션 상세 명시)
+- [x] GitHub 저장소 생성 및 초기 커밋
+  - 저장소: https://github.com/Imaginelong/calorie-calc.git
+- [x] GitHub Pages 배포
+  - 링크: https://imaginelong.github.io/calorie-calc/
+- [x] Vercel 배포
+  - 링크: https://calorie-calculator-flax.vercel.app
 
 # 현재 상태
-- index.html 단일 파일로 기본 기능 완성
-- 메인 색상 #2563eb (파란색) 적용 완료
+- ✅ index.html 단일 파일로 기본 기능 완성
+- ✅ 모든 요구사항 구현 완료 (REQUIREMENTS.md와 100% 일치)
+- ✅ 2가지 배포 링크 활성화:
+  - GitHub Pages: https://imaginelong.github.io/calorie-calc/
+  - Vercel: https://calorie-calculator-flax.vercel.app
+- ✅ 메인 색상 #2563eb (파란색) 적용 완료
+- ✅ 반응형 디자인 (모바일 중심, 최대 너비 540px)
+
+# 다음에 할 일
+- [ ] 사용자 피드백 수집 및 분석
+- [ ] UI/UX 개선 (피드백 기반)
+- [ ] 추가 기능 검토 (예: 결과 저장, 계산 기록)
+- [ ] 다른 감량 목표 설정 옵션 추가 (선택사항)
+- [ ] 휴대기기 테스트 강화
