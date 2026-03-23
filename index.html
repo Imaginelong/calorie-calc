@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>체지방 감량 칼로리 계산기</title>
+  <style>
+    /* ===== 기본 설정 ===== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+      background-color: #f5f5f5;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    /* ===== 레이아웃 ===== */
+    .container {
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 24px 16px 60px;
+    }
+
+    /* ===== 헤더 ===== */
+    .header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .header h1 {
+      font-size: 24px;
+      font-weight: 700;
+      color: #1a1a1a;
+      margin-bottom: 8px;
+    }
+
+    .header p {
+      font-size: 14px;
+      color: #888;
+    }
+
+    /* ===== 카드 ===== */
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: #555;
+      margin-bottom: 16px;
+    }
+
+    /* ===== 서비스 소개 ===== */
+    .intro-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 20px 24px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .intro-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      color: #555;
+    }
+
+    .intro-icon {
+      font-size: 18px;
+      width: 28px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    /* ===== 입력 폼 ===== */
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: #666;
+      margin-bottom: 6px;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid #e0e0e0;
+      border-radius: 10px;
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-group input:focus {
+      border-color: #2563eb;
+    }
+
+    .input-with-unit {
+      position: relative;
+    }
+
+    .input-with-unit input {
+      padding-right: 44px;
+    }
+
+    .input-unit {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 13px;
+      color: #aaa;
+    }
+
+    /* ===== 성별 선택 ===== */
+    .gender-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .gender-btn {
+      padding: 12px;
+      border: 1.5px solid #e0e0e0;
+      border-radius: 10px;
+      background: #fff;
+      font-size: 15px;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-align: center;
+    }
+
+    .gender-btn:hover {
+      border-color: #2563eb;
+      color: #2563eb;
+    }
+
+    .gender-btn.active {
+      border-color: #2563eb;
+      background: #2563eb;
+      color: #fff;
+      font-weight: 600;
+    }
+
+    /* ===== 활동량 선택 ===== */
+    .activity-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .activity-btn {
+      padding: 12px 14px;
+      border: 1.5px solid #e0e0e0;
+      border-radius: 10px;
+      background: #fff;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+    }
+
+    .activity-btn:hover {
+      border-color: #2563eb;
+    }
+
+    .activity-btn.active {
+      border-color: #2563eb;
+      background: #eff6ff;
+      font-weight: 600;
+      color: #1e3a8a;
+    }
+
+    .activity-desc {
+      font-size: 12px;
+      color: #999;
+    }
+
+    .activity-btn.active .activity-desc {
+      color: #6b9bd2;
+    }
+
+    /* ===== 계산 버튼 ===== */
+    .calc-btn {
+      width: 100%;
+      padding: 16px;
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+      margin-top: 8px;
+    }
+
+    .calc-btn:hover {
+      background: #1d4ed8;
+    }
+
+    .calc-btn:active {
+      background: #1e40af;
+    }
+
+    /* ===== 결과 영역 ===== */
+    .result-area {
+      display: none;
+    }
+
+    .result-area.visible {
+      display: block;
+    }
+
+    .result-highlight {
+      background: linear-gradient(135deg, #2563eb, #1e3a8a);
+      border-radius: 16px;
+      padding: 28px 24px;
+      text-align: center;
+      color: #fff;
+      margin-bottom: 16px;
+    }
+
+    .result-highlight .label {
+      font-size: 13px;
+      opacity: 0.85;
+      margin-bottom: 6px;
+    }
+
+    .result-highlight .calories {
+      font-size: 48px;
+      font-weight: 700;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .result-highlight .unit {
+      font-size: 16px;
+      opacity: 0.85;
+    }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .result-item {
+      background: #fff;
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+
+    .result-item .item-label {
+      font-size: 11px;
+      color: #999;
+      margin-bottom: 6px;
+    }
+
+    .result-item .item-value {
+      font-size: 22px;
+      font-weight: 700;
+      color: #333;
+    }
+
+    .result-item .item-unit {
+      font-size: 11px;
+      color: #aaa;
+    }
+
+    .result-note {
+      background: #fff8e1;
+      border-radius: 12px;
+      padding: 16px;
+      font-size: 13px;
+      color: #f57f17;
+      line-height: 1.7;
+    }
+
+    .result-note strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    /* ===== 에러 메시지 ===== */
+    .error-msg {
+      display: none;
+      background: #ffebee;
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 13px;
+      color: #c62828;
+      margin-top: 8px;
+    }
+
+    .error-msg.visible {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- 헤더 -->
+    <div class="header">
+      <h1>체지방 감량 칼로리 계산기</h1>
+      <p>한 달 -2kg 목표, 오늘 먹을 칼로리를 알아보세요</p>
+    </div>
+
+    <!-- 서비스 소개 -->
+    <div class="intro-card">
+      <div class="intro-item">
+        <span class="intro-icon">🎯</span>
+        <span>한 달 체지방 <strong>-2kg</strong> 목표</span>
+      </div>
+      <div class="intro-item">
+        <span class="intro-icon">🔢</span>
+        <span>내 몸에 맞는 <strong>하루 섭취 칼로리</strong> 계산</span>
+      </div>
+      <div class="intro-item">
+        <span class="intro-icon">⚡</span>
+        <span>신체 정보만 입력하면 <strong>즉시 결과</strong></span>
+      </div>
+    </div>
+
+    <!-- 입력 카드 1: 신체 정보 -->
+    <div class="card">
+      <div class="card-title">신체 정보 입력</div>
+
+      <!-- 성별 -->
+      <div class="form-group">
+        <label>성별</label>
+        <div class="gender-group">
+          <button class="gender-btn" id="btn-male" onclick="selectGender('male')">남성</button>
+          <button class="gender-btn" id="btn-female" onclick="selectGender('female')">여성</button>
+        </div>
+      </div>
+
+      <!-- 나이 -->
+      <div class="form-group">
+        <label for="age">나이</label>
+        <div class="input-with-unit">
+          <input type="number" id="age" placeholder="예: 28" min="10" max="100">
+          <span class="input-unit">세</span>
+        </div>
+      </div>
+
+      <!-- 키 -->
+      <div class="form-group">
+        <label for="height">키</label>
+        <div class="input-with-unit">
+          <input type="number" id="height" placeholder="예: 170" min="100" max="250">
+          <span class="input-unit">cm</span>
+        </div>
+      </div>
+
+      <!-- 몸무게 -->
+      <div class="form-group">
+        <label for="weight">현재 몸무게</label>
+        <div class="input-with-unit">
+          <input type="number" id="weight" placeholder="예: 70" min="30" max="300" step="0.1">
+          <span class="input-unit">kg</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 입력 카드 2: 활동량 -->
+    <div class="card">
+      <div class="card-title">활동량 선택</div>
+      <div class="activity-group">
+        <button class="activity-btn" id="activity-sedentary" onclick="selectActivity('sedentary', 1.2)">
+          <span>사무직, 운동 안 함</span>
+          <span class="activity-desc">하루 대부분 앉아서 생활 · 약 3,000보 이하</span>
+        </button>
+        <button class="activity-btn" id="activity-light" onclick="selectActivity('light', 1.375)">
+          <span>사무직, 주 1~2회 운동</span>
+          <span class="activity-desc">출퇴근 외 가벼운 운동 · 약 4,000~6,000보</span>
+        </button>
+        <button class="activity-btn" id="activity-moderate" onclick="selectActivity('moderate', 1.55)">
+          <span>사무직, 주 3~5회 운동</span>
+          <span class="activity-desc">점심 산책 + 정기적 운동 · 약 7,000~9,000보</span>
+        </button>
+        <button class="activity-btn" id="activity-active" onclick="selectActivity('active', 1.725)">
+          <span>서비스직/외근직, 주 3~5회 운동</span>
+          <span class="activity-desc">하루 종일 서서 활동 + 운동 · 약 10,000~12,000보</span>
+        </button>
+        <button class="activity-btn" id="activity-very-active" onclick="selectActivity('very-active', 1.9)">
+          <span>육체 노동직 또는 하루 2회 운동</span>
+          <span class="activity-desc">건설·배송·농업 등 또는 운동 선수급 · 12,000보 이상</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 에러 메시지 -->
+    <div class="error-msg" id="error-msg">모든 항목을 입력해주세요.</div>
+
+    <!-- 계산 버튼 -->
+    <button class="calc-btn" onclick="calculate()">칼로리 계산하기</button>
+
+    <!-- 결과 영역 -->
+    <div class="result-area" id="result-area">
+
+      <!-- 메인 결과: 하루 목표 섭취 칼로리 -->
+      <div class="result-highlight" style="margin-top: 24px;">
+        <div class="label">하루 목표 섭취 칼로리</div>
+        <div class="calories" id="result-target">-</div>
+        <div class="unit">kcal / day</div>
+      </div>
+
+      <!-- 세부 결과 -->
+      <div class="result-grid">
+        <div class="result-item">
+          <div class="item-label">기초대사량 (BMR)</div>
+          <div class="item-value" id="result-bmr">-</div>
+          <div class="item-unit">kcal</div>
+        </div>
+        <div class="result-item">
+          <div class="item-label">일일 총 소비 (TDEE)</div>
+          <div class="item-value" id="result-tdee">-</div>
+          <div class="item-unit">kcal</div>
+        </div>
+        <div class="result-item">
+          <div class="item-label">하루 필요 적자</div>
+          <div class="item-value">513</div>
+          <div class="item-unit">kcal</div>
+        </div>
+        <div class="result-item">
+          <div class="item-label">월 목표 감량</div>
+          <div class="item-value">2</div>
+          <div class="item-unit">kg</div>
+        </div>
+      </div>
+
+      <!-- 안내 메시지 -->
+      <div class="result-note">
+        <strong>계산 방법 안내</strong>
+        체지방 1kg = 7,700kcal 기준으로,
+        한 달 2kg 감량을 위해 하루 약 513kcal 적게 먹어야 해요.
+        <br><br>
+        <strong>하루 목표 = TDEE - 513kcal</strong>
+        <br>
+        단, 너무 적게 먹는 것은 건강에 좋지 않아요. 결과가 1,200kcal 미만이면 전문가와 상담을 권장합니다.
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    // ===== 상태 관리 =====
+    let selectedGender = null;
+    let selectedActivityMultiplier = null;
+
+    // ===== 성별 선택 =====
+    function selectGender(gender) {
+      selectedGender = gender;
+      document.getElementById('btn-male').classList.remove('active');
+      document.getElementById('btn-female').classList.remove('active');
+      document.getElementById('btn-' + gender).classList.add('active');
+    }
+
+    // ===== 활동량 선택 =====
+    function selectActivity(id, multiplier) {
+      selectedActivityMultiplier = multiplier;
+      const ids = ['sedentary', 'light', 'moderate', 'active', 'very-active'];
+      ids.forEach(function(i) {
+        document.getElementById('activity-' + i).classList.remove('active');
+      });
+      document.getElementById('activity-' + id).classList.add('active');
+    }
+
+    // ===== 계산 실행 =====
+    function calculate() {
+      const age = parseFloat(document.getElementById('age').value);
+      const height = parseFloat(document.getElementById('height').value);
+      const weight = parseFloat(document.getElementById('weight').value);
+
+      // 유효성 검사
+      if (!selectedGender || !selectedActivityMultiplier || !age || !height || !weight) {
+        document.getElementById('error-msg').classList.add('visible');
+        return;
+      }
+      document.getElementById('error-msg').classList.remove('visible');
+
+      // BMR 계산 (Mifflin-St Jeor 공식)
+      let bmr;
+      if (selectedGender === 'male') {
+        bmr = 10 * weight + 6.25 * height - 5 * age + 5;
+      } else {
+        bmr = 10 * weight + 6.25 * height - 5 * age - 161;
+      }
+
+      // TDEE 계산
+      const tdee = bmr * selectedActivityMultiplier;
+
+      // 하루 목표 섭취 칼로리 (TDEE - 513)
+      const target = tdee - 513;
+
+      // 결과 표시
+      document.getElementById('result-bmr').textContent = Math.round(bmr).toLocaleString();
+      document.getElementById('result-tdee').textContent = Math.round(tdee).toLocaleString();
+      document.getElementById('result-target').textContent = Math.round(target).toLocaleString();
+
+      // 결과 영역 보이기
+      document.getElementById('result-area').classList.add('visible');
+
+      // 결과 위치로 스크롤
+      document.getElementById('result-area').scrollIntoView({ behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>

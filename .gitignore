@@ -1,0 +1,9 @@
+# 메모장 파일
+*.txt
+
+# 폴더
+vide-form/
+
+# OS 파일
+.DS_Store
+Thumbs.db
