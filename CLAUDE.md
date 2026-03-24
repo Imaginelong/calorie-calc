@@ -46,6 +46,11 @@
   - 링크: https://imaginelong.github.io/calorie-calc/
 - [x] Vercel 배포
   - 링크: https://calorie-calculator-flax.vercel.app
+- [x] 파일 분리 작업 시작 (2025-03-24)
+  - css/, js/ 폴더 생성
+  - base.css, layout.css, card.css, button.css, result.css 생성
+  - calculator.js, ui.js 생성
+  - index.html에서 CSS/JS 분리 적용 (중단됨)
 
 # 현재 상태
 - ✅ index.html 단일 파일로 기본 기능 완성
@@ -55,6 +60,15 @@
   - Vercel: https://calorie-calculator-flax.vercel.app
 - ✅ 메인 색상 #2563eb (파란색) 적용 완료
 - ✅ 반응형 디자인 (모바일 중심, 최대 너비 540px)
+- ✅ 파일 분리 작업 중단됨 (단일 파일 유지)
+
+# 다음에 할 일
+- [ ] 사용자 피드백 수집 및 분석
+- [ ] UI/UX 개선 (피드백 기반)
+- [ ] 추가 기능 검토 (예: 결과 저장, 계산 기록)
+- [ ] 다른 감량 목표 설정 옵션 추가 (선택사항)
+- [ ] 휴대기기 테스트 강화
+- [ ] 파일 분리 작업 재개 (선택사항)
 
 # 다음에 할 일
 - [ ] 사용자 피드백 수집 및 분석
